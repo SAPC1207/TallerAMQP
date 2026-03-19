@@ -1,0 +1,6 @@
+target/
+__pycache__/
+*.class
+*.jar
+.env
+evidencia_logs.txt

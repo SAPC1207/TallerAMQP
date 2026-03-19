@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+  broker:
+    build: ./broker
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  producer-alta:
+    build: ./producer-alta
+    environment:
+      - RABBIT_HOST=broker
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  producer-media:
+    build: ./producer-media
+    environment:
+      - RABBIT_HOST=broker
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  producer-baja:
+    build: ./producer-baja
+    environment:
+      - RABBIT_HOST=broker
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  consumer-alta:
+    build: ./consumer-alta
+    environment:
+      - RABBIT_HOST=broker
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  consumer-media:
+    build: ./consumer-media
+    environment:
+      - RABBIT_HOST=broker
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  consumer-baja:
+    build: ./consumer-baja
+    environment:
+      - RABBIT_HOST=broker
+    depends_on:
+      broker:
+        condition: service_healthy
